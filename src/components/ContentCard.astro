@@ -1,0 +1,40 @@
+---
+import TagList from './TagList.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  thesis?: string;
+  href: string;
+  date?: Date | string;
+  tags?: string[];
+  status?: string;
+  framework?: string[];
+  label?: string;
+}
+
+const { title, summary, thesis, href, date, tags = [], status, framework = [], label } = Astro.props;
+const formattedDate =
+  date instanceof Date
+    ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+    : date;
+---
+
+<article class="content-card">
+  <div class="content-card__meta">
+    {label && <span>{label}</span>}
+    {status && <span class="status-pill">{status}</span>}
+    {formattedDate && <time datetime={date instanceof Date ? date.toISOString() : date}>{formattedDate}</time>}
+  </div>
+  <h3><a href={href}>{title}</a></h3>
+  <p>{thesis ?? summary}</p>
+  {
+    framework.length > 0 && (
+      <ul class="framework-mini" aria-label="Framework mapping">
+        {framework.map((item) => <li>{item}</li>)}
+      </ul>
+    )
+  }
+  {tags.length > 0 && <TagList tags={tags} />}
+  <a class="read-more" href={href}>Read more</a>
+</article>

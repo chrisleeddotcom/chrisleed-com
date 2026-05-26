@@ -1,0 +1,109 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import ContentCard from '../components/ContentCard.astro';
+import Layout from '../components/Layout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+
+const byOrder = <T extends { data: { order?: number; title: string } }>(entries: T[]) =>
+  entries.sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title));
+
+const artifacts = byOrder(await getCollection('artifacts'));
+
+const findArtifact = (slug: string) => artifacts.find((entry) => entry.data.slug === slug);
+
+const highlights = [
+  {
+    slug: 'from-exception-to-foundation-what-mac-teaches-enterprise-ai',
+    title: 'From Exception To Foundation With Mac First',
+    thesis: 'Mac was treated as the exception until it became the clearest place to prove what modern trust should look like.'
+  },
+  {
+    slug: 'governed-ai-workflow-execution-for-regulated-environments',
+    title: 'Governed AI Workflow Execution',
+    thesis: 'AI workflows become enterprise-ready only when intent, permission, approval, action, and evidence are part of the same system.'
+  },
+  {
+    slug: 'gitops-as-the-enterprise-control-plane',
+    title: 'GitOps And The Enterprise Control Plane',
+    thesis: 'GitOps gives enterprise teams a durable way to express intent before automation turns it into action.'
+  }
+].map((item) => ({ ...item, entry: findArtifact(item.slug) }));
+
+---
+
+<Layout
+  title="Chris Leed"
+  description="Enterprise platform architecture, governed automation, and measurable trust systems."
+>
+  <section class="home-hero section">
+    <div class="home-hero__copy">
+      <p class="eyebrow">Chris Leed</p>
+      <h1>Enterprise platform architecture, governed automation, and measurable trust systems.</h1>
+      <p>
+        I work at the intersection of endpoint platforms, identity, automation, security, and enterprise
+        architecture - helping complex systems move from exception handling to measurable, governed trust.
+      </p>
+      <div class="thesis-block">
+        <p>Some systems look like exceptions until they reveal the architecture everyone else needs next.</p>
+        <p>
+          That idea runs through my public work: Mac as a foundation for Zero Trust maturity, GitOps as a
+          control-plane pattern, and workflow systems that turn complex operations into signals, decisions,
+          actions, and evidence.
+        </p>
+      </div>
+      <nav class="text-link-row" aria-label="Overview links">
+        <a href="/artifacts/">Explore artifacts</a>
+        <a href="/sessions/">View sessions</a>
+        <a href="/about/">About this site</a>
+      </nav>
+    </div>
+    <figure class="home-portrait">
+      <img src="/B4495853-A469-4064-8A19-738D8E5FDD39.png" alt="" width="1536" height="1024" />
+    </figure>
+  </section>
+
+  <section class="section section--divided section--compact">
+    <div class="focus-strip">
+      <p class="eyebrow">Current Focus</p>
+      <h2>JNUC 2026 session theme: From Exception To Zero Trust Foundation With Mac First</h2>
+      <p>September 23–25, 2026 · Kansas City Convention Center · Session date pending</p>
+      <a class="read-more" href="/sessions/from-exception-to-zero-trust-foundation-with-mac-first/">View session theme</a>
+    </div>
+  </section>
+
+  <section class="section section--divided">
+    <SectionHeader
+      title="Featured Artifacts"
+      lede="Selected notes from the artifact library, centered on platform signals, governed workflows, and enterprise trust."
+    />
+    <div class="highlight-grid">
+      {
+        highlights.map(({ entry, title, thesis }) => entry && (
+          <ContentCard
+            title={title}
+            summary={entry.data.summary}
+            thesis={thesis}
+            href={`/artifacts/${entry.data.slug}/`}
+            status={entry.data.status}
+            date={entry.data.date}
+            tags={entry.data.tags}
+            label="Artifact"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="bottom-callout">
+      <h2>Turning exceptions into systems.</h2>
+      <p>
+        The goal is not more tooling. The goal is clearer intent, stronger signals, safer decisions,
+        repeatable actions, and evidence that survives scrutiny.
+      </p>
+      <a href="/contact/">Contact</a>
+    </div>
+  </section>
+</Layout>

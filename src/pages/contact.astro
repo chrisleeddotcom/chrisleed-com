@@ -1,0 +1,38 @@
+---
+export const prerender = true;
+
+import Layout from '../components/Layout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+---
+
+<Layout
+  title="Contact"
+  description="Contact options for Chris Leed, including email, LinkedIn, GitHub, and New Jersey / NYC area location."
+>
+  <section class="section">
+    <SectionHeader
+      eyebrow="Contact"
+      title="Get in touch"
+      lede="on these platforms"
+    />
+
+    <ul class="contact-list">
+      <li>
+        <span>Email</span>
+        <a href="mailto:me@chrisleed.com">me@chrisleed.com</a>
+      </li>
+      <li>
+        <span>LinkedIn</span>
+        <p><a href="https://linkedin.com/in/chrisleed">chrisleed</a></p>
+      </li>
+      <li>
+        <span>GitHub</span>
+        <p><a href="https://github.com/chrisleeddotcom">chrisleeddotcom</a></p>
+      </li>
+      <li>
+        <span>Location</span>
+        <p>New Jersey / NYC area</p>
+      </li>
+    </ul>
+  </section>
+</Layout>

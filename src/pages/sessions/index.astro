@@ -1,0 +1,72 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import TagList from '../../components/TagList.astro';
+
+const sessions = (await getCollection('sessions')).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title)
+);
+---
+
+<Layout
+  title="Sessions"
+  description="Conference session themes and research-style technical narratives from Chris Leed."
+>
+  <section class="section page-stack">
+    <SectionHeader
+      eyebrow="Sessions"
+      title="Conference and research-style technical sessions"
+      lede="Session pages collect public technical narratives over time. The first session is a Mac-first Zero Trust theme about turning an enterprise exception into measurable trust architecture."
+    />
+
+    <div class="session-grid">
+      {
+        sessions.map((entry, index) => (
+          <article class="session-card">
+            {
+              entry.data.heroImage ? (
+                <figure class="session-image">
+                  <img src={entry.data.heroImage} alt="" loading="lazy" />
+                </figure>
+              ) : (
+                <div class:list={['session-graphic', `session-graphic--${(index % 3) + 1}`]} aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              )
+            }
+            <div class="content-card__meta">
+              <span>{entry.data.label ?? entry.data.status}</span>
+              {entry.data.eventDates && <span>{entry.data.eventDates}</span>}
+              {entry.data.location && <span>{entry.data.location}</span>}
+            </div>
+            <h2><a href={`/sessions/${entry.data.slug}/`}>{entry.data.title}</a></h2>
+            <p>{entry.data.thesis ?? entry.data.summary}</p>
+            <TagList tags={entry.data.tags} />
+            <a class="read-more" href={`/sessions/${entry.data.slug}/`}>View session</a>
+          </article>
+        ))
+      }
+
+      <article class="session-card session-card--placeholder">
+        <div class="session-graphic session-graphic--2" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="content-card__meta">
+          <span>More coming soon</span>
+        </div>
+        <h2>More coming soon</h2>
+        <p>
+          More themes will appear here as focused public writeups with abstracts, story arcs,
+          architecture framing, and related artifacts.
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

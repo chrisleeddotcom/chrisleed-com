@@ -1,0 +1,48 @@
+---
+export const prerender = true;
+
+import Layout from '../components/Layout.astro';
+import ProfileSection from '../components/ProfileSection.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+---
+
+<Layout
+  title="About"
+  description="Public technical profile for Chris Leed, focused on enterprise platform architecture, governed automation, measurable trust systems, Zero Trust, GitOps, and workflow platforms."
+>
+  <section class="section profile-shell">
+    <div class="profile-intro">
+      <SectionHeader
+        eyebrow="About"
+        title="Chris Leed"
+        lede="Chris Leed works across enterprise endpoint platforms, identity, automation, security, and workflow systems. This site collects public session themes, architecture notes, and sanitized field observations about how complex systems become measurable, governable, and trusted."
+      />
+      <figure class="about-portrait">
+        <img src="/chrisleedheadshot2026.png" alt="Chris Leed" width="501" height="501" />
+      </figure>
+    </div>
+
+    <ProfileSection title="Why This Site Exists">
+      <p>
+        This is a public artifact library, not a private work archive. The goal is to make architecture
+        thinking easier to follow: what changed, what signal mattered, what decision it enabled, what
+        action followed, and what evidence remained.
+      </p>
+    </ProfileSection>
+
+    <ProfileSection title="Recurring Themes">
+      <ul>
+        <li>Mac and endpoint platforms as sources of measurable trust.</li>
+        <li>Zero Trust architecture expressed through device state, identity, policy, and evidence.</li>
+        <li>GitOps and source-controlled intent as foundations for governed platform operations.</li>
+        <li>Automation patterns that preserve approval, rollback, and auditability.</li>
+      </ul>
+    </ProfileSection>
+
+    <ProfileSection title="Working Principle">
+      <p>
+        Some systems look like exceptions until they reveal the architecture everyone else needs next.
+      </p>
+    </ProfileSection>
+  </section>
+</Layout>

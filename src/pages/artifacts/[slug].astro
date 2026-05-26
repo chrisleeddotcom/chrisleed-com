@@ -1,0 +1,60 @@
+---
+export const prerender = true;
+
+import { getCollection, render } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import TagList from '../../components/TagList.astro';
+
+export async function getStaticPaths() {
+  const artifacts = await getCollection('artifacts');
+  return artifacts.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const formattedDate = entry.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
+});
+---
+
+<Layout title={entry.data.title} description={entry.data.summary} ogType="article">
+  <article class="section section--tight">
+    <header class="detail-header">
+      <div class="metadata-row">
+        <span class="status-pill">{entry.data.status}</span>
+        <time datetime={entry.data.date.toISOString()}>{formattedDate}</time>
+      </div>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+      {entry.data.thesis && <p><strong>Thesis:</strong> {entry.data.thesis}</p>}
+      <TagList tags={entry.data.tags} />
+    </header>
+    <div class="detail-layout">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="detail-aside" aria-label="Artifact details">
+        <h2>Artifact Details</h2>
+        <p>Status: {entry.data.status}</p>
+        <p>Published: {formattedDate}</p>
+        {
+          entry.data.framework && entry.data.framework.length > 0 && (
+            <>
+              <h2>Framework</h2>
+              <ul class="framework-mini">
+                {entry.data.framework.map((item) => <li>{item}</li>)}
+              </ul>
+            </>
+          )
+        }
+        <a href="/artifacts/">Back to artifacts</a>
+      </aside>
+    </div>
+  </article>
+</Layout>

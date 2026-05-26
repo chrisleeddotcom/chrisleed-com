@@ -1,0 +1,40 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const artifacts = (await getCollection('artifacts')).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title)
+);
+---
+
+<Layout
+  title="Artifacts"
+  description="A public artifact library for enterprise trust systems, repository-backed technical notes, Mac, Zero Trust, GitOps, governed automation, and audit evidence."
+>
+  <section class="section">
+    <SectionHeader
+      eyebrow="Artifact library"
+      title="Architecture artifacts and technical notes"
+      lede="Public notes, reference artifacts, and future repository-backed writeups. The goal is to explain intent, constraints, signals, decisions, actions, and evidence without exposing private implementation details."
+    />
+    <div class="publication-list">
+      {
+        artifacts.map((entry) => (
+          <NoteRow
+            title={entry.data.title}
+            summary={entry.data.thesis ?? entry.data.summary}
+            href={`/artifacts/${entry.data.slug}/`}
+            category="Artifact"
+            status={entry.data.status}
+            date={entry.data.date}
+            tags={entry.data.tags}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,38 @@
+---
+const links = [
+  { href: '/', label: 'Overview' },
+  { href: '/sessions/', label: 'Sessions' },
+  { href: '/artifacts/', label: 'Artifacts' },
+  { href: '/about/', label: 'About' }
+];
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Chris Leed home">
+      <img
+        class="brand-mark"
+        src="/chrisleedheadshot2026.png"
+        alt=""
+        width="48"
+        height="48"
+        loading="eager"
+        decoding="async"
+      />
+      <span>Chris Leed</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
