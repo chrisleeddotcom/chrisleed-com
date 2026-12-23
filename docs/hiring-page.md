@@ -39,6 +39,7 @@ Profile link: https://www.linkedin.com/in/chrisleed
 
 - Retain the existing Astro/Cloudflare stack and deployment target.
 - Render the landing page statically with no client-side JavaScript or application form.
+- Keep the landing page focused on text: omit the portrait and portrait sharing metadata, per Chris’s December 23, 2026 preference for a more minimal page.
 - Keep role maintenance in one JSON file, without speculative integrations or background jobs.
 - Preserve all original Markdown bodies and image assets.
 - Move the old homepage and every content section under `/archive/`; provide permanent redirects for previous URLs.

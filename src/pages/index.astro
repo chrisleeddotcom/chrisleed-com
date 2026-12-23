@@ -29,7 +29,6 @@ const description = `${profile.name}, ${profile.title} at ${profile.company}. Cu
 <HiringLayout title="Chris Leed | Open roles at TD" description={description}>
   <main id="content" class="landing">
     <header class="profile">
-      <img class="portrait" src="/chrisleedheadshot2026.png" alt="" width="501" height="501" decoding="async" fetchpriority="high" />
       <h1>{profile.name}</h1>
       <p class="profile-title">{profile.title}</p>
       <p class="profile-team">{profile.team}<span>{profile.office} · {profile.company}</span></p>
@@ -81,16 +80,6 @@ const description = `${profile.name}, ${profile.title} at ${profile.company}. Cu
     padding-block: clamp(2.75rem, 8vh, 5rem) 2rem;
   }
   .profile { text-align: center; }
-  .portrait {
-    display: block;
-    width: 6.25rem;
-    height: 6.25rem;
-    margin: 0 auto 1.35rem;
-    border: 4px solid #fff;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 0 1px #e0e2db;
-  }
   h1 {
     margin: 0;
     font-size: clamp(2rem, 7vw, 2.5rem);
