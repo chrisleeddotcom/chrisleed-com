@@ -2,8 +2,8 @@
 export const prerender = true;
 
 import { getCollection, render } from 'astro:content';
-import Layout from '../../components/Layout.astro';
-import TagList from '../../components/TagList.astro';
+import Layout from '../../../components/Layout.astro';
+import TagList from '../../../components/TagList.astro';
 
 export async function getStaticPaths() {
   const sessions = await getCollection('sessions');
@@ -29,7 +29,7 @@ const eyebrowParts = [
 ].filter(Boolean);
 ---
 
-<Layout title={entry.data.title} description={entry.data.summary} ogType="article">
+<Layout title={`${entry.data.title} (archive)`} description={entry.data.summary} ogType="article">
   <article class="section section--tight">
     <header class="session-hero">
       <p class="eyebrow">{eyebrowParts.join(' · ')}</p>
@@ -67,7 +67,7 @@ const eyebrowParts = [
             </>
           )
         }
-        <a href="/sessions/">Back to sessions</a>
+        <a href="/archive/sessions/">Back to sessions</a>
       </aside>
     </div>
   </article>

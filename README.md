@@ -1,92 +1,56 @@
 # chrisleed.com
 
-This repository powers `chrisleed.com`, a public artifact library focused on enterprise platform architecture, governed automation, measurable trust systems, and conference-aligned technical writing.
+Chris Leed’s personal site. The homepage is a small directory of current TD hiring links; earlier writing, sessions, and profile content live under `/archive/`.
 
-The organizing idea:
+## Maintain the hiring page
 
-> Some systems look like exceptions until they reveal the architecture everyone else needs next.
+Edit `src/data/hiring.json`.
 
-The site is static-first, fast, and content-led. It supports Chris Leed's public technical profile around Mac, Zero Trust, endpoint trust signals, platform architecture, GitOps, governance, automation, and regulated enterprise environments.
+- Keep the profile wording aligned with Chris’s approved public profile.
+- Copy each job’s exact title, location, requisition ID, and direct URL from its live TD Workday posting.
+- Confirm the posting is still accepting applications and update `verifiedOn`.
+- Remove a job when it closes. The list is maintained manually; it does not scrape Workday or automatically check availability.
+- Add a new location only when its official posting is live.
+- Keep job descriptions, accountabilities, requirements, compensation, and the application process on Workday. This page contains only the title, location, and link.
+- Applications go directly to TD Workday. The site collects no candidate information.
 
-## Commands
+The homepage is pre-rendered, works without JavaScript, and uses the existing portrait and system fonts. A build-time check rejects duplicate requisitions and job links outside TD’s official Workday job path.
+
+## Development and deployment
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
 npm run deploy
 ```
 
-- `npm run dev` starts the local Astro development server.
-- `npm run build` creates the production build in `dist/`.
-- `npm run preview` previews the built site locally.
-- `npm run deploy` deploys the Cloudflare Worker with Wrangler.
+The existing Astro and Cloudflare Workers deployment configuration is retained. `npm run build` produces `dist/`; `npm run deploy` uses Wrangler and requires access to the existing Cloudflare account. A GitHub commit alone is not evidence of a completed deployment.
 
-## Cloudflare Deployment
+## Archive
 
-The project uses Astro with the Cloudflare adapter and includes `wrangler.toml` for Workers deployment.
+The original homepage is preserved at `/archive/`, with its earlier context labeled as archived. The archive also contains:
 
-Most pages are pre-rendered with `export const prerender = true`, keeping the site static-first while leaving room for future Worker-backed artifact writeups or API endpoints.
+- `/archive/about/` and `/archive/contact/`
+- `/archive/artifacts/` and all six article pages
+- `/archive/sessions/` and the session detail page
 
-For Cloudflare Pages, the project can be adapted by using the same build command and publishing the generated output from `dist/`.
+The original Markdown bodies and image assets are preserved. Legacy URLs redirect permanently to their archive destinations. Shared archive components and styles remain separate from the hiring layout.
 
-## Content Model
+Archived content remains in the existing Astro collections:
 
-Content lives in Astro collections:
-
-```txt
-src/content/sessions/
+```text
 src/content/artifacts/
+src/content/sessions/
 ```
 
-Each Markdown or MDX entry uses this frontmatter:
+## Content boundaries
 
-```yaml
-title: Example Title
-summary: Short public summary.
-thesis: One-sentence architecture claim.
-date: 2026-05-26
-tags: ["tag one", "tag two"]
-status: working note
-slug: example-title
-order: 1
-framework: ["Intent", "Signal", "Decision", "Action", "Evidence"]
-```
-
-The shared framework is:
-
-```txt
-Intent -> Signal -> Decision -> Action -> Evidence
-```
-
-- Intent: What should be true?
-- Signal: How does the system prove its state?
-- Decision: What policy, control, or approval consumes the signal?
-- Action: What changes based on that decision?
-- Evidence: How do we prove the control or workflow worked?
-
-## Current Pages
-
-- Overview
-- Sessions
-- Artifacts
-- About
-- Contact
-
-## Public-Safety Rules
-
-- Do not add confidential employer details.
-- Do not add private architecture diagrams or internal system names.
-- Do not add customer data, employer data, proprietary project data, or secrets.
+- Do not add confidential employer details, internal architecture, private system names, employer or customer data, proprietary project information, or secrets.
+- Keep hiring content tied to the official live Workday postings.
+- Do not imply this personal site is an official TD recruiting system.
 - Do not imply active job hunting.
-- Do not use AI influencer language or exaggerated claims.
-- Keep system writeups sanitized and reusable.
+- Avoid exaggerated claims; keep archived technical writing public and reusable.
 
-## Future Roadmap
-
-- Add real LinkedIn and GitHub URLs.
-- Expand the JNUC-style session page with final talk abstract, audience takeaways, and speaker assets.
-- Add diagrams for the Intent -> Signal -> Decision -> Action -> Evidence framework.
-- Build the Governed AI Workflow Lab artifact with simulated policy checks, approval, audit logs, change records, and rollback.
-- Add more sanitized architecture artifacts and technical notes.
+Accepted decisions, sources, and validation are recorded in `docs/hiring-page.md`.
