@@ -55,6 +55,8 @@ Profile link: https://www.linkedin.com/in/chrisleed
 - Generated deployment output contains 22 permanent redirects covering the 11 former content URLs, with and without trailing slashes. All archive targets exist.
 - Sitemap verified: homepage plus 12 archive pages, without legacy URLs.
 - Independent source review found no landing-page content, syntax, or accessibility defects. A visual browser test remains unverified because the cloud browser cannot reach the workspace preview.
-- Publication is pending: this session's Wrangler CLI is not authenticated to Cloudflare. A GitHub save is not a deployment confirmation.
+- Implementation merged through PR #2 into `main` at `a8ba788fa10b9310e70d07e9e8c41e0c98a9d6c6`.
+- Cloudflare's existing GitHub connection was disconnected. Chris restored its access; the dashboard now recognizes `chrisleeddotcom/chrisleed-com`, production branch `main`, build command `npm run build`, and deploy command `npx wrangler deploy`.
+- Publication is pending a new Git-triggered build after reconnection. The existing production deployment is still the previous site; a GitHub save alone is not a deployment confirmation.
 
 The archive preserves the deployed `main` baseline at commit `3a2e73dcc11c03c1917f42ff328d5362f8c94286`. The older profile-only PR #1 remains separate; this request replaces its homepage direction without modifying that draft branch.
