@@ -1,0 +1,27 @@
+{
+  "profile": {
+    "name": "Chris Leed",
+    "title": "Product Group Technology Lead",
+    "team": "Data Discovery and Enrichment Services",
+    "office": "Enterprise Data Management Office",
+    "company": "TD",
+    "bio": "Leading strategy and engineering for data discovery and metadata ingestion in TD’s enterprise data catalog",
+    "linkedin": "https://www.linkedin.com/in/chrisleed"
+  },
+  "jobs": [
+    {
+      "id": "R_1528668",
+      "title": "Software Engineer II – Enterprise Metadata Platforms & Integration",
+      "location": "Toronto, Ontario",
+      "url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Engineer-II---Enterprise-Metadata-Platforms---Integration_R_1528668",
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "R_1528665",
+      "title": "Software Engineer III – Enterprise Metadata Platforms & Integration",
+      "location": "Toronto, Ontario",
+      "url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Engineer-III---Enterprise-Metadata-Platforms---Integration_R_1528665-1",
+      "verifiedOn": "2026-12-22"
+    }
+  ]
+}

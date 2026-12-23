@@ -1,14 +1,16 @@
 ---
 const links = [
-  { href: '/', label: 'Overview' },
-  { href: '/sessions/', label: 'Sessions' },
-  { href: '/artifacts/', label: 'Artifacts' },
-  { href: '/about/', label: 'About' }
+  { href: '/', label: 'Home' },
+  { href: '/archive/', label: 'Archive' },
+  { href: '/archive/sessions/', label: 'Sessions' },
+  { href: '/archive/artifacts/', label: 'Artifacts' },
+  { href: '/archive/about/', label: 'About' }
 ];
 
 const pathname = Astro.url.pathname;
+const isArchive = pathname.startsWith('/archive/');
 const isCurrent = (href: string) =>
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
+  href === '/' || href === '/archive/' ? pathname === href : pathname.startsWith(href);
 ---
 
 <header class="site-header">
@@ -36,3 +38,28 @@ const isCurrent = (href: string) =>
     </nav>
   </div>
 </header>
+
+{
+  isArchive && (
+    <aside class="archive-notice" aria-label="Archived content">
+      <p>
+        <strong>Archive.</strong> Earlier writing, sessions, and profile information, preserved from the original site.
+      </p>
+    </aside>
+  )
+}
+
+<style>
+  .archive-notice {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-muted);
+  }
+
+  .archive-notice p {
+    width: min(100% - 2rem, var(--max-width));
+    margin-inline: auto;
+    padding-block: 0.8rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+</style>

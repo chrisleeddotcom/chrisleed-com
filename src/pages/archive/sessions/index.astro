@@ -2,9 +2,9 @@
 export const prerender = true;
 
 import { getCollection } from 'astro:content';
-import Layout from '../../components/Layout.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
-import TagList from '../../components/TagList.astro';
+import Layout from '../../../components/Layout.astro';
+import SectionHeader from '../../../components/SectionHeader.astro';
+import TagList from '../../../components/TagList.astro';
 
 const sessions = (await getCollection('sessions')).sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title)
@@ -12,7 +12,7 @@ const sessions = (await getCollection('sessions')).sort(
 ---
 
 <Layout
-  title="Sessions"
+  title="Sessions (archive)"
   description="Conference session themes and research-style technical narratives from Chris Leed."
 >
   <section class="section page-stack">
@@ -44,10 +44,10 @@ const sessions = (await getCollection('sessions')).sort(
               {entry.data.eventDates && <span>{entry.data.eventDates}</span>}
               {entry.data.location && <span>{entry.data.location}</span>}
             </div>
-            <h2><a href={`/sessions/${entry.data.slug}/`}>{entry.data.title}</a></h2>
+            <h2><a href={`/archive/sessions/${entry.data.slug}/`}>{entry.data.title}</a></h2>
             <p>{entry.data.thesis ?? entry.data.summary}</p>
             <TagList tags={entry.data.tags} />
-            <a class="read-more" href={`/sessions/${entry.data.slug}/`}>View session</a>
+            <a class="read-more" href={`/archive/sessions/${entry.data.slug}/`}>View session</a>
           </article>
         ))
       }

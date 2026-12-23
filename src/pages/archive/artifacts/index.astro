@@ -2,9 +2,9 @@
 export const prerender = true;
 
 import { getCollection } from 'astro:content';
-import Layout from '../../components/Layout.astro';
-import NoteRow from '../../components/NoteRow.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
+import Layout from '../../../components/Layout.astro';
+import NoteRow from '../../../components/NoteRow.astro';
+import SectionHeader from '../../../components/SectionHeader.astro';
 
 const artifacts = (await getCollection('artifacts')).sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title)
@@ -12,7 +12,7 @@ const artifacts = (await getCollection('artifacts')).sort(
 ---
 
 <Layout
-  title="Artifacts"
+  title="Artifacts (archive)"
   description="A public artifact library for enterprise trust systems, repository-backed technical notes, Mac, Zero Trust, GitOps, governed automation, and audit evidence."
 >
   <section class="section">
@@ -27,7 +27,7 @@ const artifacts = (await getCollection('artifacts')).sort(
           <NoteRow
             title={entry.data.title}
             summary={entry.data.thesis ?? entry.data.summary}
-            href={`/artifacts/${entry.data.slug}/`}
+            href={`/archive/artifacts/${entry.data.slug}/`}
             category="Artifact"
             status={entry.data.status}
             date={entry.data.date}
